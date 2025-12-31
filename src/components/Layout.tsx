@@ -1,8 +1,22 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import BgImage from '../assets/wwtbam/background.jpg'
 
 export default function Layout() {
+    const navigate = useNavigate();
+
     return <main>
+        <div
+            style={{
+                position: 'fixed',
+                top: '1%',
+                left: '1%',
+            }}
+        >
+            <button onClick={() => navigate('/')}>
+                Home
+            </button>
+        </div>
+
         <img 
             style={{
                 position: 'fixed',
@@ -15,6 +29,7 @@ export default function Layout() {
             }} 
             src={BgImage} 
         />
+
         <Outlet />
     </main>
 }
